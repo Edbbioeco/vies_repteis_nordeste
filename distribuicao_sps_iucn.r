@@ -41,3 +41,23 @@ distribuicoes
 ## Desativar esfericidade ----
 
 sf::sf_use_s2(FALSE)
+
+## Selecionar espécies ----
+
+sps <- distribuicoes |>
+  dplyr::filter(presence == 1) |>
+  sf::st_crop(caa |>
+    sf::st_geometry() |>
+    sf::st_make_valid() |>
+    sf::st_simplify(dTolerance = 0.01,
+                    preserveTopology = TRUE)) |>
+  sf::st_make_valid() |>
+  sf::st_filter(caa |>
+    sf::st_geometry() |>
+    sf::st_make_valid() |>
+    sf::st_simplify(dTolerance = 0.01,
+                    preserveTopology = TRUE)) |> 
+  dplyr::group_by(sci_name) |>
+  dplyr::summarise()
+
+sps
