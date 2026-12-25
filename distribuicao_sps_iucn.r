@@ -107,3 +107,19 @@ ggplot() +
               color = riqueza)) +
   scale_fill_viridis_c() +
   scale_color_viridis_c()
+
+## Transformar a riqueza em raster ----
+
+riq_raster <- terra::rast(grade_riq |> 
+                            terra::vect(),
+                          resolution = (10 / 111.3194)) |> 
+  terra::rasterize(grade_riq |>
+                    terra::vect(),
+                   y = _,
+                   field = "riqueza")
+
+riq_raster
+
+ggplot() +
+  tidyterra::geom_spatraster(data = riq_raster) +
+  scale_fill_viridis_c(na.value = "transparent")
