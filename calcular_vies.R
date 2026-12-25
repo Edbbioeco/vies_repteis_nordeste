@@ -1022,3 +1022,22 @@ moran_bivariado <- purrr::imap(
       dplyr::pull(nome))
 
 moran_bivariado
+
+### Extrair os valores ----
+
+moran_bivariado_df <- purrr::imap_dfr(
+  moran_bivariado,
+  \(moran, id){
+
+    tibble::tibble(
+      ID = id,
+      I = moran$t0 |> round(3),
+      p = (((moran$t |> abs()) >= (moran$t0 |> abs())) |> sum() + 1) / (moran$R + 1)) |>
+      tidyr::separate(ID,
+                      into = c("Order", "Gazetteer"),
+                      sep = "_")
+
+    },
+  .progress = "Extraindo valores")
+
+moran_bivariado_df
