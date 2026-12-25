@@ -61,3 +61,7 @@ sps <- distribuicoes |>
   dplyr::summarise()
 
 sps
+
+## Reativar esfericidade ----
+
+sf::sf_use_s2(TRUE)
