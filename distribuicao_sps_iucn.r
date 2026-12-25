@@ -31,3 +31,7 @@ caa |>
 ### Importar -----
 
 distribuicoes <- sf::st_read("distribuicoes.gpkg")
+
+### Visualizar ----
+
+distribuicoes
