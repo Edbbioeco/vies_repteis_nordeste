@@ -123,3 +123,7 @@ riq_raster
 ggplot() +
   tidyterra::geom_spatraster(data = riq_raster) +
   scale_fill_viridis_c(na.value = "transparent")
+
+## Exportar raster ----
+
+riq_raster |> terra::writeRaster("riqueza.tif", overwrite = TRUE)
