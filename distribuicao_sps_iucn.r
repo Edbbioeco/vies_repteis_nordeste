@@ -25,3 +25,9 @@ caa |>
   ggplot() +
   geom_sf(color = "black", 
           linewidth = 0.1)
+
+## Shapefile de distribuição das espécies ----
+
+### Importar -----
+
+distribuicoes <- sf::st_read("distribuicoes.gpkg")
