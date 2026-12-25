@@ -90,3 +90,20 @@ ggplot() +
   geom_sf(data = grade,
           aes(fill = ID,
               color = ID))
+
+## Checar a riqueza que ocorrem em cada célula da grade ----
+
+grade_riq <- grade |> 
+  sf::st_join(sps |> 
+    sf::st_transform(crs = sf::st_crs(grade))) |> 
+  dplyr::group_by(ID) |>
+  dplyr::summarise(riqueza = sci_name |> dplyr::n_distinct()) 
+
+grade_riq
+
+ggplot() +
+  geom_sf(data = grade_riq,
+          aes(fill = riqueza,
+              color = riqueza)) +
+  scale_fill_viridis_c() +
+  scale_color_viridis_c()
