@@ -970,3 +970,55 @@ riq
 ggplot() +
   tidyterra::geom_spatraster(data = riq) +
   scale_fill_viridis_c(na.value = "transparent")
+
+## Associação dos rasters com a riqueza ----
+
+### Calcular Moran Bivariado ----
+
+moran_bivariado <- purrr::imap(
+  rast_proj,
+  \(raster, ordem){
+
+    purrr::map(
+      raster |> names() |> (\(x){x[1:5]})(),
+      \(gaz){
+
+        rasters_df <- c(raster[[gaz]],
+                            riq) |>
+          terra::as.data.frame(xy = TRUE, na.rm = TRUE) |>
+          dplyr::rename("x" = 1,
+                        "y" = 2,
+                        gaz = 3,
+                        "Richness" = 4)
+
+        pesos <- rasters_df |>
+          dplyr::select(1:2) |>
+          as.matrix() |>
+          spdep::knearneigh(k = 8) |>
+          spdep::knn2nb() |>
+          spdep::nb2listw(style = "W")
+
+        spdep::moran_bv(x = rasters_df$gaz,
+                        y = rasters_df$Richness,
+                        listw = pesos,
+                        nsim = 999)
+
+        },
+      .progress = "Calculando por gazetteer")
+
+    },
+  .progress = "Calculando por ordem") |>
+  purrr::flatten() |>
+  purrr::set_names(tidyr::expand_grid(
+
+    ordem = rast_proj |> names(),
+    gaz = rast_proj[[1]] |> names() |> (\(x){x[1:5]})()
+
+    ) |>
+      dplyr::mutate(nome = purrr::map2_chr(
+        ordem,
+        gaz,
+        \(ordem, gaz){ paste0(ordem, "_", gaz) })) |>
+      dplyr::pull(nome))
+
+moran_bivariado
