@@ -68,9 +68,20 @@ sf::sf_use_s2(TRUE)
 
 ## Criar grade 1kmx1km da Caatinga ----
 
-grade <- caa |> sf::st_make_grid(cellsize = (10 / 111.3194)) |> 
+grade <- terra::rast(
+  caa |>
+    terra::vect() |>
+    terra::ext(),
+    resolution = (10 / 111.3194),
+  crs = "EPSG:4326") |>
+  terra::rasterize(caa |>
+                     terra::vect(),
+                   y = _,
+                   field = 1) |> 
+  terra::as.polygons(aggregate = FALSE,
+                     na.rm = TRUE) |> 
   sf::st_as_sf() |> 
-  sf::st_filter(caa) |> 
+  sf::st_cast("POLYGON") |>
   dplyr::mutate(ID = dplyr::row_number())
 
 grade
