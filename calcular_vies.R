@@ -963,7 +963,7 @@ riq <- terra::rast("riqueza.tif") |>
   terra::resample(rast_proj[[1]], method = "near") |>
   tidyterra::filter(riqueza < 1000)
 
-## Visualizar ----
+### Visualizar ----
 
 riq
 
