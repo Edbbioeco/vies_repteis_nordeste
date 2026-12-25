@@ -1046,6 +1046,8 @@ moran_bivariado_df
 
 moran_bivariado_df_flex <- moran_bivariado_df |>
   flextable::flextable() |>
-  flextable::align(align = "center", part = "all")
+  flextable::align(align = "center", part = "all") |>
+  flextable::width(j = 3,
+                   width = 1)
 
 moran_bivariado_df_flex
