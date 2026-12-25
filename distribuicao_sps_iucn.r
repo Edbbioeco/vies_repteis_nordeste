@@ -35,3 +35,9 @@ distribuicoes <- sf::st_read("distribuicoes.gpkg")
 ### Visualizar ----
 
 distribuicoes
+
+# Recortar distribuições das espécies para a Caatinga ----
+
+## Desativar esfericidade ----
+
+sf::sf_use_s2(FALSE)
