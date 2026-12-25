@@ -962,3 +962,11 @@ df_moran |>
 riq <- terra::rast("riqueza.tif") |>
   terra::resample(rast_proj[[1]], method = "near") |>
   tidyterra::filter(riqueza < 1000)
+
+## Visualizar ----
+
+riq
+
+ggplot() +
+  tidyterra::geom_spatraster(data = riq) +
+  scale_fill_viridis_c(na.value = "transparent")
