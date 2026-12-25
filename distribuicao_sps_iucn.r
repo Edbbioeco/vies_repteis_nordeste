@@ -65,3 +65,17 @@ sps
 ## Reativar esfericidade ----
 
 sf::sf_use_s2(TRUE)
+
+## Criar grade 1kmx1km da Caatinga ----
+
+grade <- caa |> sf::st_make_grid(cellsize = (10 / 111.3194)) |> 
+  sf::st_as_sf() |> 
+  sf::st_filter(caa) |> 
+  dplyr::mutate(ID = dplyr::row_number())
+
+grade
+
+ggplot() +
+  geom_sf(data = grade,
+          aes(fill = ID,
+              color = ID))
