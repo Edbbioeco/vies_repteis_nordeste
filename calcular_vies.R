@@ -1041,3 +1041,11 @@ moran_bivariado_df <- purrr::imap_dfr(
   .progress = "Extraindo valores")
 
 moran_bivariado_df
+
+## Tabela flextable ----
+
+moran_bivariado_df_flex <- moran_bivariado_df |>
+  flextable::flextable() |>
+  flextable::align(align = "center", part = "all")
+
+moran_bivariado_df_flex
