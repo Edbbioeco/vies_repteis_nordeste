@@ -952,3 +952,13 @@ df_moran |>
   dplyr::summarise(Media = `Moran's I` |> mean() |> round(2),
                    sd = `Moran's I` |> sd() |> round(2),
                    .by = Order)
+
+## Correlação com a riqueza ----
+
+## Raster de riqueza ----
+
+### Importar ----
+
+riq <- terra::rast("riqueza.tif") |>
+  terra::resample(rast_proj[[1]], method = "near") |>
+  tidyterra::filter(riqueza < 1000)
