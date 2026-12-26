@@ -1031,7 +1031,7 @@ moran_bivariado_df <- purrr::imap_dfr(
 
     tibble::tibble(
       ID = id,
-      `Moran's I` = moran$t0 |> round(3),
+      `Moran's I` = moran$t0 |> round(2),
       p = (((moran$t |> abs()) >= (moran$t0 |> abs())) |> sum() + 1) / (moran$R + 1)) |>
       tidyr::separate(ID,
                       into = c("Order", "Gazetteer"),
