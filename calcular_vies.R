@@ -1072,7 +1072,10 @@ moran_bivariado_df <- purrr::imap_dfr(
         ))
 
     },
-  .progress = "Extraindo valores")
+  .progress = "Extraindo valores") |>
+  dplyr::arrange(Order |> forcats::fct_relevel(c("Crocodylia",
+                                                 "Testudines",
+                                                 "Squamata")))
 
 moran_bivariado_df
 
