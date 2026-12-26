@@ -1023,6 +1023,18 @@ moran_bivariado <- purrr::imap(
 
 moran_bivariado
 
+### Salvar modelos ----
+
+purrr::imap(
+  moran_bivariado,
+  \(modelo, nome){
+
+    modelo |>
+      readr::write_rds(paste0(nome, ".rds"))
+
+    },
+  .progress = "Salvar modelos")
+
 ### Extrair os valores ----
 
 moran_bivariado_df <- purrr::imap_dfr(
