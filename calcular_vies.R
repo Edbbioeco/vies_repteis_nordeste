@@ -1035,7 +1035,13 @@ moran_bivariado_df <- purrr::imap_dfr(
       p = (((moran$t |> abs()) >= (moran$t0 |> abs())) |> sum() + 1) / (moran$R + 1)) |>
       tidyr::separate(ID,
                       into = c("Order", "Gazetteer"),
-                      sep = "_")
+                      sep = "_") |>
+      dplyr::mutate(p = dplyr::case_when(
+
+        p < 0.01 ~ "< 0.01",
+        .default = p |> round(2) |> as.character()
+
+        ))
 
     },
   .progress = "Extraindo valores")
