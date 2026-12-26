@@ -1035,6 +1035,22 @@ purrr::imap(
     },
   .progress = "Salvar modelos")
 
+### Imporar modelos ----
+
+moran_bivariado <- purrr::map(
+  list.files(pattern = "\\+.*\\.rds$"),
+  \(arquivo){
+
+    arquivo |>
+      readr::read_rds()
+
+    },
+  .progress = TRUE) |>
+  set_names(list.files(pattern = "\\+.*\\.rds$") |>
+              stringr::str_remove(".rds$"))
+
+moran_bivariado
+
 ### Extrair os valores ----
 
 moran_bivariado_df <- purrr::imap_dfr(
