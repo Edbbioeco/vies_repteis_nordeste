@@ -1001,7 +1001,7 @@ moran_bivariado <- purrr::imap(
         spdep::moran_bv(x = rasters_df$gaz,
                         y = rasters_df$Richness,
                         listw = pesos,
-                        nsim = 999)
+                        nsim = 10000)
 
         },
       .progress = "Calculando por gazetteer")
